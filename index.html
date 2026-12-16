@@ -204,7 +204,7 @@ html.light-theme .theme-moon{display:block}
 .project-card.featured{grid-column:span 2}
 .pc-num{position:absolute;top:.7rem;right:1rem;font-family:var(--disp);font-size:3.2rem;font-weight:800;line-height:1;color:var(--t1);opacity:.05;pointer-events:none}
 .thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--s2);margin-bottom:1.15rem;border:1px solid var(--b1)}
-.project-card.featured .thumb{aspect-ratio:21/9}
+.project-card.featured .thumb{aspect-ratio:16/9}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}
 .project-card:hover .thumb img{transform:scale(1.04)}
 /* CSS wireframe placeholder (shows when no screenshot is available) */
@@ -383,7 +383,8 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
 .m-meta{display:flex;flex-wrap:wrap;gap:1.6rem;margin:1.3rem 0 1.6rem;padding:1rem 0;border-top:1px solid var(--b1);border-bottom:1px solid var(--b1)}
 .m-meta div{font-size:.84rem}
 .m-meta small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:.15rem}
-.m-hero{position:relative;aspect-ratio:16/8;border-radius:12px;overflow:hidden;background:var(--s2);margin-bottom:1.6rem;border:1px solid var(--b1)}
+/* 16:9 so full banner images (like the Recovery360 one) are never cropped */
+.m-hero{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--s2);margin-bottom:1.6rem;border:1px solid var(--b1)}
 .m-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .m-h{font-family:var(--disp);font-size:1rem;font-weight:700;margin:1.4rem 0 .6rem}
 .m-overview{color:var(--t2);font-size:.95rem;line-height:1.8}
@@ -827,9 +828,11 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
 <script>
 /* ══════════════════════════════════════════════════════════════
    PROJECT DATA — edit here to add, remove or reorder projects.
-   image: path in your repo (leave '' to show the built-in wireframe art)
-   wf: 'web' or 'phone' (wireframe art style)
-   groups: used by the filter buttons
+   image:   path in your repo (leave '' to show the built-in wireframe art)
+   behance: (optional) direct link to THIS project's Behance case study.
+            If left out, the button opens your main Behance profile.
+   wf:      'web' or 'phone' (wireframe art style)
+   groups:  used by the filter buttons
    ══════════════════════════════════════════════════════════════ */
 const BEHANCE = 'https://www.behance.net/venkateshbonamuxui';
 const RESUME  = 'https://drive.google.com/file/d/1o3h608zPkJXBsYW1Z_pTQ2GbtNlKgXZJ/view?usp=sharing';
@@ -843,8 +846,28 @@ const FILTERS = [
 ];
 
 const PROJECTS = [
+  /* ★ PRIORITY #1 — big featured card, always first */
   {
-    id:'ai-talent', featured:true,
+    id:'debt-recovery', featured:true,
+    title:'Enterprise Debt & Recovery Management Platform',
+    cat:'FinTech · Enterprise SaaS · Multi-Tenant',
+    groups:['enterprise','fintech'], company:'BeamX TechLabs', platform:'Web · Multi-tenant',
+    image:'images/project-debt-recovery.png', wf:'web',
+    // Paste the direct link of this project's Behance case study here once it is published, e.g.
+    // behance:'https://www.behance.net/gallery/XXXXXXXX/Debt-Recovery-Management-Platform',
+    behance:'',
+    chips:['FinTech','Case 360','Auctions'],
+    summary:'End-to-end recovery platform replacing fragmented manual workflows across loan cases, notices, assets, auctions and settlement.',
+    overview:'Designed an end-to-end debt recovery platform to replace fragmented manual workflows across loan cases, notices, secured assets, recovery, auctions, payments, and settlement.',
+    highlights:[
+      'Simplified complex multi-role operations through Case 360, role-based workflows, data-dense tables, status systems, timelines, document management, and actionable dashboards.',
+      'Designed Auction Bazaar as the platform\'s auction module, supporting property listing, bidder management, KYC, EMD, live bidding, auction completion, and post-auction workflows.'
+    ],
+    tags:['FinTech','Case Management','Data-Dense Tables','Status Systems','Role-Based Workflows','Dashboards']
+  },
+  /* PRIORITY #2 — remaining projects */
+  {
+    id:'ai-talent',
     title:'AI Talent Assessment & Employability Platform',
     cat:'AI · Talent Intelligence · EdTech · Enterprise SaaS',
     groups:['enterprise','ai'], company:'BeamX TechLabs', platform:'Web · Multi-tenant',
@@ -859,22 +882,7 @@ const PROJECTS = [
     tags:['AI Product Design','Multi-Role UX','Dashboards','RBAC','Assessment Workflows','Figma']
   },
   {
-    id:'debt-recovery',
-    title:'Enterprise Debt & Recovery Management Platform',
-    cat:'FinTech · Enterprise SaaS · Multi-Tenant',
-    groups:['enterprise','fintech'], company:'BeamX TechLabs', platform:'Web · Multi-tenant',
-    image:'', wf:'web',
-    chips:['FinTech','Case 360','Auctions'],
-    summary:'End-to-end recovery platform replacing fragmented manual workflows across loan cases, notices, assets, auctions and settlement.',
-    overview:'Designed an end-to-end debt recovery platform to replace fragmented manual workflows across loan cases, notices, secured assets, recovery, auctions, payments, and settlement.',
-    highlights:[
-      'Simplified complex multi-role operations through Case 360, role-based workflows, data-dense tables, status systems, timelines, document management, and actionable dashboards.',
-      'Designed Auction Bazaar as the platform\'s auction module, supporting property listing, bidder management, KYC, EMD, live bidding, auction completion, and post-auction workflows.'
-    ],
-    tags:['FinTech','Case Management','Data-Dense Tables','Status Systems','Role-Based Workflows','Dashboards']
-  },
-  {
-    id:'pro-marketplace', featured:true,
+    id:'pro-marketplace',
     title:'Professional Intelligence & Marketplace Platform',
     cat:'Enterprise SaaS · Community · Marketplace · Subscription',
     groups:['enterprise'], company:'BeamX TechLabs', platform:'Web · Multi-country',
@@ -1049,7 +1057,7 @@ const PROJECTS = [
   const wireframe = (type) => type === 'phone'
     ? '<span class="wf wf-phone"><span class="ph"><i></i><i></i><i></i><i></i><i></i></span><span class="ph second"><i></i><i></i><i></i><i></i><i></i></span></span>'
     : '<span class="wf wf-web"><span class="wf-side"><i></i><i></i><i></i><i></i><i></i></span><span class="wf-main"><span class="wf-top"><i></i><i></i></span><span class="wf-kpis"><i></i><i></i><i></i></span><span class="wf-rows"><i></i><i></i><i></i><i></i></span></span></span>';
-  const media = (p) => wireframe(p.wf) + (p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()"/>` : '');
+  const media = (p) => wireframe(p.wf) + (p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} — project preview" loading="lazy" onerror="this.remove()"/>` : '');
 
   /* Render project cards */
   const grid = $('#projectsGrid');
@@ -1090,6 +1098,8 @@ const PROJECTS = [
   let lastFocus = null;
   const openCase = (id) => {
     const p = PROJECTS.find(x => x.id === id); if (!p) return;
+    const behanceUrl = p.behance || BEHANCE;
+    const behanceLabel = p.behance ? 'View full case study on Behance ↗' : 'View more on Behance ↗';
     body.innerHTML = `
       <div class="m-cat">${esc(p.cat)}</div>
       <h3 class="m-title" id="mTitle">${esc(p.title)}</h3>
@@ -1105,7 +1115,7 @@ const PROJECTS = [
       <ul class="m-list">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
       <div class="m-tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <div class="m-actions">
-        <a href="${BEHANCE}" target="_blank" rel="noopener" class="btn btn-primary">View on Behance ↗</a>
+        <a href="${esc(behanceUrl)}" target="_blank" rel="noopener" class="btn btn-primary">${behanceLabel}</a>
         <span class="m-nda">Client details withheld under NDA.</span>
       </div>`;
     lastFocus = document.activeElement;

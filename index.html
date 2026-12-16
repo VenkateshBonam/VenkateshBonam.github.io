@@ -36,8 +36,9 @@
 :root{
   --bg:#080808; --s1:#111; --s2:#191919; --s3:#222;
   --b1:rgba(255,255,255,.07); --b2:rgba(255,255,255,.13);
-  --t1:#F0F0F0; --t2:#9A9A9A; --t3:#6E6E6E;
+  --t1:#F0F0F0; --t2:#9A9A9A; --t3:#8C8C8C;          /* t3 raised: 5.9:1 on bg (WCAG 1.4.3) */
   --red:#E8233A; --red-text:#FF4D61;
+  --red-btn:#D41F34;                                  /* white text on this = 5.2:1 (AA) */
   --rdim:rgba(232,35,58,.09); --rmid:rgba(232,35,58,.22);
   --ok:#2FB67C; --warn:#E3A008;
   --sans:'DM Sans',system-ui,sans-serif; --disp:'Syne','DM Sans',sans-serif;
@@ -48,7 +49,7 @@
 html.light-theme{
   --bg:#F6F6F3; --s1:#FFFFFF; --s2:#EFEFEB; --s3:#E5E5E0;
   --b1:rgba(0,0,0,.08); --b2:rgba(0,0,0,.14);
-  --t1:#0A0A0A; --t2:#5C5C5C; --t3:#7A7A7A;
+  --t1:#0A0A0A; --t2:#5C5C5C; --t3:#666666;
   --red-text:#C8102E;
   --rdim:rgba(232,35,58,.07); --rmid:rgba(232,35,58,.2);
   color-scheme:light;
@@ -65,7 +66,8 @@ a{color:inherit;text-decoration:none}
 button{background:none;border:none;cursor:pointer;font:inherit;color:inherit}
 ul,ol{list-style:none}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
-.skip-link{position:absolute;left:1rem;top:-60px;z-index:2000;background:var(--red);color:#fff;padding:.6rem 1rem;border-radius:8px;font-weight:600;transition:top .2s}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:1rem;top:-60px;z-index:2000;background:var(--red-btn);color:#fff;padding:.6rem 1rem;border-radius:8px;font-weight:600;transition:top .2s}
 .skip-link:focus{top:1rem}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
 .section{padding:7rem 0}
@@ -76,7 +78,7 @@ ul,ol{list-style:none}
 .section-sub{color:var(--t2);font-size:.98rem;margin-top:.7rem;max-width:560px}
 .chip{display:inline-flex;align-items:center;font-size:.68rem;font-weight:500;padding:.22rem .6rem;border-radius:20px;background:var(--s2);border:1px solid var(--b1);color:var(--t2);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:50px;font-size:.88rem;font-weight:600;letter-spacing:.01em;transition:transform .25s var(--out),background .25s,border-color .25s,box-shadow .25s,color .25s}
-.btn-primary{background:var(--red);color:#fff}
+.btn-primary{background:var(--red-btn);color:#fff}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,35,58,.32)}
 .btn-ghost{border:1px solid var(--b2);color:var(--t1)}
 .btn-ghost:hover{border-color:var(--t1);transform:translateY(-2px)}
@@ -121,7 +123,13 @@ html:not(.js) #preloader{display:none}
 .theme-moon{display:none}
 html.light-theme .theme-sun{display:none}
 html.light-theme .theme-moon{display:block}
-.header-resume{padding:.55rem 1.2rem;border-radius:50px;background:var(--red);color:#fff;font-size:.82rem;font-weight:600;transition:opacity .2s,transform .2s}
+.motion-pause{display:grid}
+.motion-pause .ic-play{display:none}
+html.motion-off .motion-pause .ic-pause{display:none}
+html.motion-off .motion-pause .ic-play{display:block}
+/* WCAG 2.2.2 — user can stop all auto-moving content */
+html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation:none!important}
+.header-resume{padding:.55rem 1.2rem;border-radius:50px;background:var(--red-btn);color:#fff;font-size:.82rem;font-weight:600;transition:opacity .2s,transform .2s}
 .header-resume:hover{opacity:.88;transform:translateY(-1px)}
 .menu-btn{display:none}
 .mobile-nav{display:none}
@@ -131,11 +139,11 @@ html.light-theme .theme-moon{display:block}
    ════════════════════════════════════════════ */
 #hero{min-height:100vh;padding:8.5rem 0 4.5rem;display:flex;align-items:center;position:relative;overflow:hidden}
 #hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--b1) 1px,transparent 1px),linear-gradient(90deg,var(--b1) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%);opacity:.6;pointer-events:none}
-.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4rem;align-items:center;position:relative;z-index:1}
 .hero-kicker{display:inline-flex;align-items:center;gap:.6rem;padding:.42rem 1rem;border-radius:50px;border:1px solid var(--b2);background:var(--s1);font-size:.76rem;font-weight:500;color:var(--t2);margin-bottom:1.6rem}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(47,182,124,.6);animation:ping 2.2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,182,124,.55)}70%{box-shadow:0 0 0 9px rgba(47,182,124,0)}100%{box-shadow:0 0 0 0 rgba(47,182,124,0)}}
-.hero-name{font-family:var(--disp);font-size:clamp(3rem,6.6vw,5.6rem);font-weight:800;line-height:.95;letter-spacing:-.045em;margin-bottom:1.1rem}
+.hero-name{font-family:var(--disp);font-size:clamp(2.2rem,6vw,5.2rem);font-weight:800;line-height:.95;letter-spacing:-.045em;margin-bottom:1.1rem}
 .hero-name .outline{color:transparent;-webkit-text-stroke:1.5px var(--t1)}
 .hero-role{font-family:var(--disp);font-size:clamp(1.15rem,2.1vw,1.55rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1.25rem;min-height:2.1em}
 .hero-role .fixed{color:var(--t1)}
@@ -151,10 +159,15 @@ html.light-theme .theme-moon{display:block}
 .stat-label{font-size:.74rem;color:var(--t2);margin-top:.35rem;letter-spacing:.02em;max-width:120px;line-height:1.4}
 
 /* Figma-style frame around portrait */
-.hero-visual{position:relative;display:flex;justify-content:center;padding:2.5rem 1.5rem}
-.frame{position:relative;width:min(100%,clamp(260px,calc((100vh - 290px) * .75),380px));aspect-ratio:3/4}
-.frame-label{position:absolute;top:-1.6rem;left:0;font-size:.7rem;font-weight:500;color:var(--t2);display:flex;gap:.4rem;align-items:center}
-.frame-label svg{width:11px;height:11px}
+.hero-visual{position:relative;display:flex;justify-content:center;min-width:0}
+/* Stage = portrait + big type behind it. Everything inside scales with the stage width (cqw),
+   so one set of rules covers desktop, tablet and mobile. Desktop also caps it to the viewport height. */
+.stage{position:relative;width:min(100%,600px,calc((100vh - 170px) / 1.16));min-width:min(100%,280px);aspect-ratio:1/1.16;container-type:inline-size}
+.bg-type{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.86;font-size:clamp(2rem,9vw,5rem);font-size:15.5cqw}
+.bg-type span{display:block;white-space:nowrap;color:color-mix(in srgb,var(--t1) 4%,transparent);-webkit-text-stroke:1.5px color-mix(in srgb,var(--t1) 32%,transparent)}
+.bg-type .l1{align-self:flex-start}
+.bg-type .l2{align-self:flex-end;-webkit-text-stroke-color:var(--red)}
+.frame{position:absolute;z-index:1;left:15%;width:70%;bottom:2.4rem;bottom:clamp(1.9rem,7cqw,2.6rem);aspect-ratio:3/4}
 .frame-box{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:var(--s2)}
 .frame-box img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 1s var(--out)}
 .frame:hover .frame-box img{transform:scale(1.03)}
@@ -419,8 +432,8 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
   .mobile-nav a.btn{margin-top:1rem;justify-content:center;border:0;font-family:var(--sans);font-size:.95rem}
   .hero-inner,.exp-layout,.ds-layout,.about-layout{grid-template-columns:1fr;gap:3rem}
   #hero{min-height:auto;padding:6.5rem 0 3.5rem}
-  .hero-visual{order:-1;justify-content:flex-start;padding:1.6rem 0 2.2rem 0}
-  .frame{width:min(250px,62vw)}
+  .hero-visual{order:-1;justify-content:center}
+  .stage{width:min(100%,460px)}   /* tablet/mobile: smaller, no viewport-height cap */
   .exp-intro{position:static}
   .contact-grid{grid-template-columns:1fr}
 }
@@ -482,7 +495,11 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
         <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <a href="https://drive.google.com/file/d/1o3h608zPkJXBsYW1Z_pTQ2GbtNlKgXZJ/view?usp=sharing" target="_blank" rel="noopener" class="header-resume">Resume ↗</a>
+      <button class="icon-btn motion-pause" id="motionToggle" aria-pressed="false" aria-label="Pause animations">
+        <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <a href="https://drive.google.com/file/d/1o3h608zPkJXBsYW1Z_pTQ2GbtNlKgXZJ/view?usp=sharing" target="_blank" rel="noopener" class="header-resume">Resume<span class="sr-only"> (opens in a new tab)</span> ↗</a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
       </button>
@@ -498,7 +515,7 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
   <a href="https://drive.google.com/file/d/1o3h608zPkJXBsYW1Z_pTQ2GbtNlKgXZJ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-primary">View Resume ↗</a>
 </nav>
 
-<main id="main">
+<main id="main" tabindex="-1">
 
 <!-- ═══════════ HERO ═══════════ -->
 <section id="hero">
@@ -506,7 +523,7 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
     <div class="hero-text">
       <div class="hero-kicker reveal"><span class="dot"></span>Available for work · Hyderabad, India</div>
       <h1 class="hero-name reveal" data-delay="1">VENKATESH<br/><span class="outline">BONAM</span></h1>
-      <p class="hero-role reveal" data-delay="1" aria-label="Product Designer and UI/UX Designer">
+      <p class="hero-role reveal" data-delay="1">
         <span class="fixed">Product Designer for </span><span class="rotator" id="rotator">enterprise SaaS</span><span class="caret" aria-hidden="true"></span>
       </p>
       <p class="hero-bio reveal" data-delay="2">
@@ -525,11 +542,10 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
     </div>
 
     <div class="hero-visual reveal" data-delay="2">
+      <div class="stage">
+        <!-- decorative text behind the photo: hidden from screen readers (WCAG 1.1.1 / 1.3.1) -->
+        <div class="bg-type" aria-hidden="true"><span class="l1">Product</span><span class="l2">Designer</span></div>
       <div class="frame" id="heroFrame">
-        <div class="frame-label" aria-hidden="true">
-          <svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 0h1v3h4V0h1v3h3v1H9v4h3v1H9v3H8V9H4v3H3V9H0V8h3V4H0V3h3zM4 4v4h4V4z"/></svg>
-          Venkatesh / Product Designer
-        </div>
         <div class="frame-box">
           <div class="frame-fallback" aria-hidden="true"><b>VB<span>.</span></b></div>
           <img src="images/venkatesh-bonam-portrait.jpg" alt="Venkatesh Bonam, Product Designer" width="559" height="740" loading="eager" fetchpriority="high" decoding="async" onerror="this.remove()"/>
@@ -544,6 +560,7 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
           <span>Venkatesh</span>
         </div>
       </div>
+      </div><!-- /.stage -->
     </div>
   </div>
 </section>
@@ -567,6 +584,7 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
       <div class="filters reveal" data-delay="1" role="group" aria-label="Filter projects" id="filters"></div>
     </div>
 
+    <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
     <div class="projects-grid" id="projectsGrid"></div>
 
     <p class="work-note reveal">
@@ -1040,9 +1058,24 @@ const PROJECTS = [
   /* Rotating role line */
   const roles = ['enterprise SaaS', 'AI products', 'FinTech platforms', 'complex workflows', 'design systems'];
   const rot = $('#rotator');
-  if (!reduceMotion && rot) {
+
+  /* Pause / play animations (WCAG 2.2.2). Starts paused if the OS asks for reduced motion. */
+  const root = document.documentElement;
+  const mBtn = $('#motionToggle');
+  const setMotion = (off) => {
+    root.classList.toggle('motion-off', off);
+    mBtn.setAttribute('aria-pressed', off);
+    mBtn.setAttribute('aria-label', off ? 'Play animations' : 'Pause animations');
+    try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch (e) {}
+  };
+  let savedMotion = null; try { savedMotion = localStorage.getItem('motion'); } catch (e) {}
+  setMotion(savedMotion ? savedMotion === 'off' : reduceMotion);
+  mBtn.addEventListener('click', () => setMotion(!root.classList.contains('motion-off')));
+
+  if (rot) {
     let i = 0;
     setInterval(() => {
+      if (root.classList.contains('motion-off')) return;
       i = (i + 1) % roles.length;
       rot.style.transition = 'opacity .25s'; rot.style.opacity = 0;
       setTimeout(() => { rot.textContent = roles[i]; rot.style.opacity = 1; }, 250);
@@ -1091,6 +1124,8 @@ const PROJECTS = [
       if (card.dataset.featured === '1') card.classList.toggle('featured', f === 'all');
       if (show) card.classList.add('in');
     });
+    const shown = $$('.project-card:not(.is-hidden)', grid).length;
+    $('#filterStatus').textContent = `${btn.firstChild.textContent}: showing ${shown} project${shown === 1 ? '' : 's'}`;
   });
 
   /* Case study dialog */

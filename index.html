@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Venkatesh Bonam — Product Designer | UI/UX Designer</title>
-  <meta name="description" content="Venkatesh Bonam — Product Designer / UI/UX Designer with 3+ years designing enterprise SaaS, AI-enabled, FinTech, logistics and marketplace products. 700+ production-ready screens across 5+ live products. Hyderabad, India."/>
+  <meta name="description" content="Venkatesh Bonam — Product Designer / UI/UX Designer with 4+ years designing enterprise SaaS, AI-enabled, FinTech, logistics and marketplace products. 700+ production-ready screens across 5+ live products. Hyderabad, India."/>
   <meta name="author" content="Venkatesh Bonam"/>
   <meta name="theme-color" content="#080808"/>
 
@@ -123,10 +123,26 @@ html:not(.js) #preloader{display:none}
 .theme-moon{display:none}
 html.light-theme .theme-sun{display:none}
 html.light-theme .theme-moon{display:block}
-.motion-pause{display:grid}
-.motion-pause .ic-play{display:none}
-html.motion-off .motion-pause .ic-pause{display:none}
-html.motion-off .motion-pause .ic-play{display:block}
+/* Listen (voice reader) button + player */
+.listen-btn{display:inline-flex;align-items:center;gap:.45rem;height:38px;padding:0 1rem;border-radius:50px;border:1px solid var(--b2);font-size:.82rem;font-weight:600;color:var(--t1);transition:border-color .2s,background .2s,color .2s}
+.listen-btn:hover{border-color:var(--red)}
+.listen-btn[hidden]{display:none}
+.listen-btn svg{width:16px;height:16px;flex-shrink:0}
+.listen-btn[aria-pressed="true"]{background:var(--red-btn);border-color:var(--red-btn);color:#fff}
+.reader{position:fixed;left:1.25rem;bottom:1.25rem;z-index:1500;display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;max-width:calc(100% - 2.5rem);padding:.7rem .9rem .7rem 1.1rem;background:var(--s1);border:1px solid var(--b2);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.reader[hidden]{display:none}
+.reader-status{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;margin-right:.3rem}
+.reader-status::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red-btn)}
+.reader-btn{min-height:36px;padding:0 1rem;border-radius:50px;border:1px solid var(--b2);font-size:.8rem;font-weight:600;color:var(--t1);transition:border-color .2s}
+.reader-btn:hover{border-color:var(--red)}
+.reader-btn.primary{background:var(--red-btn);border-color:var(--red-btn);color:#fff}
+.reader select{height:36px;padding:0 .6rem;border-radius:10px;border:1px solid var(--b2);background:var(--s2);color:var(--t1);font:inherit;font-size:.8rem}
+.reading{outline:2px solid var(--red);outline-offset:6px;border-radius:6px;background:var(--rdim)}
+@media (max-width:640px){
+  .listen-label{display:none}
+  .listen-btn{width:38px;padding:0;justify-content:center}
+  .reader{left:1rem;right:1rem;bottom:1rem;max-width:none}
+}
 /* WCAG 2.2.2 — user can stop all auto-moving content */
 html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation:none!important}
 .header-resume{padding:.55rem 1.2rem;border-radius:50px;background:var(--red-btn);color:#fff;font-size:.82rem;font-weight:600;transition:opacity .2s,transform .2s}
@@ -139,15 +155,52 @@ html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation:n
    ════════════════════════════════════════════ */
 #hero{min-height:100vh;padding:8.5rem 0 4.5rem;display:flex;align-items:center;position:relative;overflow:hidden}
 #hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--b1) 1px,transparent 1px),linear-gradient(90deg,var(--b1) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%);opacity:.6;pointer-events:none}
-.hero-inner{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-inner{width:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:4rem;align-items:center;position:relative;z-index:1}
 .hero-kicker{display:inline-flex;align-items:center;gap:.6rem;padding:.42rem 1rem;border-radius:50px;border:1px solid var(--b2);background:var(--s1);font-size:.76rem;font-weight:500;color:var(--t2);margin-bottom:1.6rem}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(47,182,124,.6);animation:ping 2.2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,182,124,.55)}70%{box-shadow:0 0 0 9px rgba(47,182,124,0)}100%{box-shadow:0 0 0 0 rgba(47,182,124,0)}}
-.hero-name{font-family:var(--disp);font-size:clamp(2.2rem,6vw,5.2rem);font-weight:800;line-height:.95;letter-spacing:-.045em;margin-bottom:1.1rem}
+.hero-text{min-width:0;container-type:inline-size}
+/* Name is sized from its own column width (cqw) so the wide Syne letters can never run into the portrait */
+.hero-name{font-family:var(--disp);font-size:clamp(1.8rem,3.9vw,4rem);font-size:min(9.2cqw,5.6rem);font-weight:800;line-height:.95;letter-spacing:-.045em;margin-bottom:1.1rem}
 .hero-name .outline{color:transparent;-webkit-text-stroke:1.5px var(--t1)}
 .hero-role{font-family:var(--disp);font-size:clamp(1.15rem,2.1vw,1.55rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1.25rem;min-height:2.1em}
 .hero-role .fixed{color:var(--t1)}
 .hero-role .rotator{color:var(--red-text)}
+.hero-role{min-height:0}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.25rem}
+.hero-chips li{font-size:.74rem;font-weight:600;padding:.3rem .8rem;border-radius:50px;border:1px solid var(--rmid);background:var(--rdim);color:var(--t1)}
+/* Why hire me */
+.why{padding:4.5rem 0 0}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2rem}
+.why-card{padding:1.6rem;border-radius:var(--radius);background:var(--s1);border:1px solid var(--b1);transition:border-color .3s,transform .4s var(--out)}
+.why-card:hover{border-color:var(--rmid);transform:translateY(-4px)}
+.why-num{font-family:var(--disp);font-size:.8rem;font-weight:800;color:var(--red-text);letter-spacing:.08em;margin-bottom:.8rem}
+.why-card h3{font-family:var(--disp);font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin-bottom:.55rem}
+.why-card p{font-size:.88rem;color:var(--t2);line-height:1.7}
+.why-card strong{color:var(--t1);font-weight:600}
+@media (max-width:920px){.why-grid{grid-template-columns:1fr}}
+/* Card impact + case-study sections */
+.pc-role{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;font-size:.7rem;font-weight:600;color:var(--t2);margin-bottom:.9rem}
+.pc-role::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--red)}
+.pc-facts{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.9rem}
+.pc-facts b{font-size:.74rem;font-weight:700;padding:.28rem .7rem;border-radius:50px;background:var(--t1);color:var(--bg)}
+.pc-impact{display:block;font-size:.78rem;line-height:1.55;color:var(--t1);padding:.6rem .8rem;margin-bottom:1.1rem;border-left:2px solid var(--red);background:var(--rdim);border-radius:0 8px 8px 0}
+.pc-impact b{display:block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text);margin-bottom:.15rem}
+.pc-metric{font-family:var(--disp);font-weight:800;color:var(--red-text);margin-right:.35rem}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem}
+.m-grid .m-h{margin-top:1.4rem}
+.m-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.4rem;counter-reset:ms}
+.m-steps li{counter-increment:ms;padding:.8rem;border-radius:10px;background:var(--s2);border:1px solid var(--b1);font-size:.78rem;line-height:1.5;color:var(--t2)}
+.m-steps li::before{content:counter(ms,decimal-leading-zero);display:block;font-family:var(--disp);font-weight:800;color:var(--red-text);margin-bottom:.25rem}
+.m-steps b{display:block;color:var(--t1);font-size:.82rem}
+.m-impact{padding:1rem 1.2rem;border-radius:12px;background:var(--rdim);border:1px solid var(--rmid);font-size:.92rem;line-height:1.7}
+@media (max-width:760px){.m-grid{grid-template-columns:1fr}.m-steps{grid-template-columns:1fr 1fr}}
+/* Hiring block */
+.hiring{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0 0 2.5rem;padding:1.4rem 1.5rem;border-radius:16px;border:1px solid var(--rmid);background:var(--rdim)}
+.hiring div{font-size:.92rem;font-weight:600;line-height:1.5}
+.hiring small{display:block;font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red-text);margin-bottom:.25rem}
+.hiring span{font-weight:400;color:var(--t2);font-size:.82rem}
+@media (max-width:760px){.hiring{grid-template-columns:1fr}}
 .hero-role .caret{display:inline-block;width:2px;height:1em;background:var(--red);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .hero-bio{font-size:1.02rem;color:var(--t2);line-height:1.8;max-width:520px;margin-bottom:2rem}
@@ -163,10 +216,11 @@ html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation:n
 /* Stage = portrait + big type behind it. Everything inside scales with the stage width (cqw),
    so one set of rules covers desktop, tablet and mobile. Desktop also caps it to the viewport height. */
 .stage{position:relative;width:min(100%,600px,calc((100vh - 170px) / 1.16));min-width:min(100%,280px);aspect-ratio:1/1.16;container-type:inline-size}
-.bg-type{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:-.045em;line-height:.86;font-size:clamp(2rem,9vw,5rem);font-size:15.5cqw}
-.bg-type span{display:block;white-space:nowrap;color:color-mix(in srgb,var(--t1) 4%,transparent);-webkit-text-stroke:1.5px color-mix(in srgb,var(--t1) 32%,transparent)}
-.bg-type .l1{align-self:flex-start}
-.bg-type .l2{align-self:flex-end;-webkit-text-stroke-color:var(--red)}
+/* Background type: one short outlined word above the head + a small vertical label in the side margin.
+   Both are sized in cqw and kept inside the stage, so they never touch the name or get cut off. */
+.bg-type{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;font-family:var(--disp);font-weight:800;text-transform:uppercase}
+.bg-type .big{position:absolute;left:0;right:0;top:0;text-align:center;white-space:nowrap;line-height:.9;letter-spacing:-.03em;font-size:clamp(2rem,8vw,4.5rem);font-size:17.5cqw;color:color-mix(in srgb,var(--red) 6%,transparent);-webkit-text-stroke:1.5px color-mix(in srgb,var(--red) 75%,transparent)}
+.bg-type .side{position:absolute;left:3cqw;bottom:calc(clamp(1.9rem,7cqw,2.6rem) + 9cqw);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:700;letter-spacing:.22em;font-size:clamp(.5rem,1.4vw,.8rem);font-size:3.6cqw;color:var(--t2)}
 .frame{position:absolute;z-index:1;left:15%;width:70%;bottom:2.4rem;bottom:clamp(1.9rem,7cqw,2.6rem);aspect-ratio:3/4}
 .frame-box{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:var(--s2)}
 .frame-box img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 1s var(--out)}
@@ -495,9 +549,9 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
         <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
-      <button class="icon-btn motion-pause" id="motionToggle" aria-pressed="false" aria-label="Pause animations">
-        <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-        <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <button class="listen-btn" id="listenToggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span class="listen-label">Listen</span><span class="sr-only"> to this page</span>
       </button>
       <a href="https://drive.google.com/file/d/1ArgtVfw0mOZXMZL78979mp6FpP8lOjtZ/view?usp=sharing" target="_blank" rel="noopener" class="header-resume">Resume<span class="sr-only"> (opens in a new tab)</span> ↗</a>
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
@@ -521,30 +575,34 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
 <section id="hero">
   <div class="wrap hero-inner">
     <div class="hero-text">
-      <div class="hero-kicker reveal"><span class="dot"></span>Available for work · Hyderabad, India</div>
+      <div class="hero-kicker reveal"><span class="dot"></span>Available immediately · Hyderabad &amp; Bengaluru</div>
       <h1 class="hero-name reveal" data-delay="1">VENKATESH<br/><span class="outline">BONAM</span></h1>
       <p class="hero-role reveal" data-delay="1">
-        <span class="fixed">Product Designer for </span><span class="rotator" id="rotator">enterprise SaaS</span><span class="caret" aria-hidden="true"></span>
+        <span class="fixed">I turn complex enterprise workflows into </span><span class="rotator">products teams actually use.</span>
       </p>
+      <ul class="hero-chips reveal" data-delay="1" aria-label="Focus areas">
+        <li>Enterprise SaaS</li><li>AI products</li><li>FinTech</li><li>Design systems</li>
+      </ul>
       <p class="hero-bio reveal" data-delay="2">
-        Product Designer / UI/UX Designer with <strong>3+ years</strong> turning complex, multi-role business requirements into clear, scalable experiences — across <strong>enterprise SaaS, AI-enabled, FinTech, logistics and marketplace</strong> products.
+        Product Designer &amp; UI/UX Designer with <strong>4+ years</strong> of experience designing <strong>enterprise SaaS platforms, AI-powered products and mobile applications</strong>, turning complex, multi-role business requirements into clear, scalable experiences.
       </p>
       <div class="hero-ctas reveal" data-delay="2">
-        <a href="#work" class="btn btn-primary">View work ↓</a>
-        <a href="https://drive.google.com/file/d/1ArgtVfw0mOZXMZL78979mp6FpP8lOjtZ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Resume ↗</a>
+        <a href="#work" class="btn btn-primary">View Case Studies ↓</a>
+        <a href="https://drive.google.com/file/d/1ArgtVfw0mOZXMZL78979mp6FpP8lOjtZ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Download Resume<span class="sr-only"> (opens in a new tab)</span> ↗</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
       </div>
       <div class="stats reveal" data-delay="3">
         <div><div class="stat-number"><span data-count="700">700</span><sup>+</sup></div><div class="stat-label">Production-ready screens</div></div>
         <div><div class="stat-number"><span data-count="5">5</span><sup>+</sup></div><div class="stat-label">Live products</div></div>
         <div><div class="stat-number"><span data-count="40">40</span><sup>+</sup></div><div class="stat-label">Design system components</div></div>
-        <div><div class="stat-number"><span data-count="3">3</span><sup>+</sup></div><div class="stat-label">Years experience</div></div>
+        <div><div class="stat-number"><span data-count="4">4</span><sup>+</sup></div><div class="stat-label">Years experience</div></div>
       </div>
     </div>
 
     <div class="hero-visual reveal" data-delay="2">
       <div class="stage">
         <!-- decorative text behind the photo: hidden from screen readers (WCAG 1.1.1 / 1.3.1) -->
-        <div class="bg-type" aria-hidden="true"><span class="l1">Product</span><span class="l2">Designer</span></div>
+        <div class="bg-type" aria-hidden="true"><span class="big">UI/UX</span><span class="side">Product Designer</span></div>
       <div class="frame" id="heroFrame">
         <div class="frame-box">
           <div class="frame-fallback" aria-hidden="true"><b>VB<span>.</span></b></div>
@@ -573,6 +631,33 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
 </div>
 
 <!-- ═══════════ WORK ═══════════ -->
+<!-- ═══════════ WHY HIRE ME ═══════════ -->
+<section class="why" aria-labelledby="whyTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Why hire me</div>
+      <h2 class="section-title" id="whyTitle">Three things I bring<br/><em>from day one.</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">01</div>
+        <h3>Enterprise depth</h3>
+        <p>Multi-role portals, <strong>multi-tenant UX, RBAC</strong>, data-dense tables, filters and dashboards. The complex workflows most designers avoid.</p>
+      </div>
+      <div class="why-card reveal" data-delay="1">
+        <div class="why-num">02</div>
+        <h3>Design systems that scale</h3>
+        <p>A reusable <strong>40+ component Figma design system</strong> with documented patterns, responsive behavior and WCAG 2.1 accessibility.</p>
+      </div>
+      <div class="why-card reveal" data-delay="2">
+        <div class="why-num">03</div>
+        <h3>Ships with developers</h3>
+        <p><strong>700+ production-ready screens</strong> across 5+ live products in Agile sprints, with developer handoff, implementation reviews and QA validation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="work" class="section">
   <div class="wrap">
     <div class="work-head">
@@ -602,7 +687,7 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
       <div class="eyebrow">Experience</div>
       <h2 class="section-title">Where I've<br/><em>shipped.</em></h2>
       <p class="section-sub">From UX intern to owning end-to-end product design across live enterprise products.</p>
-      <a href="https://drive.google.com/file/d/1ArgtVfw0mOZXMZL78979mp6FpP8lOjtZ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Full resume ↗</a>
+      <a href="https://drive.google.com/file/d/1ArgtVfw0mOZXMZL78979mp6FpP8lOjtZ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Full Resume ↗</a>
     </div>
 
     <ol class="timeline">
@@ -711,25 +796,25 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
       <div class="skill-group reveal">
         <div class="sg-title">Product & UX <span>01</span></div>
         <div class="tags">
-          <span class="tag">Product Design</span><span class="tag">UI/UX Design</span><span class="tag">Design Thinking</span><span class="tag">Product Thinking</span><span class="tag">UX Problem Solving</span><span class="tag">User Research</span><span class="tag">Usability Testing</span><span class="tag">Information Architecture</span><span class="tag">User Flows</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span>
+          <span class="tag">Product Design</span><span class="tag">UI/UX Design</span><span class="tag">User-Centred Design</span><span class="tag">User Research</span><span class="tag">Usability Testing</span><span class="tag">Information Architecture</span><span class="tag">Wireframing &amp; Prototyping</span>
         </div>
       </div>
       <div class="skill-group reveal" data-delay="1">
         <div class="sg-title">Enterprise & Domain <span>02</span></div>
         <div class="tags">
-          <span class="tag">Enterprise UX</span><span class="tag">SaaS Product Design</span><span class="tag">B2B/B2C/B2B2C</span><span class="tag">AI Product Design</span><span class="tag">Multi-Tenant UX</span><span class="tag">RBAC Workflows</span><span class="tag">Admin Portals</span><span class="tag">Dashboard Design</span><span class="tag">Data Visualization</span><span class="tag">Marketplace UX</span>
+<span class="tag">Enterprise UX</span><span class="tag">B2B SaaS</span><span class="tag">AI Product Design</span><span class="tag">Multi-Tenant &amp; RBAC</span><span class="tag">Dashboards &amp; Data Visualization</span><span class="tag">Admin Portals</span>
         </div>
       </div>
       <div class="skill-group reveal">
         <div class="sg-title">Systems & Delivery <span>03</span></div>
         <div class="tags">
-          <span class="tag">Design Systems</span><span class="tag">Component Libraries</span><span class="tag">Responsive Design</span><span class="tag">Mobile-First Design</span><span class="tag">Accessibility (WCAG 2.1)</span><span class="tag">Developer Handoff</span><span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">Stakeholder Collaboration</span>
+          <span class="tag">Design Systems</span><span class="tag">Responsive Design</span><span class="tag">Accessibility (WCAG 2.1)</span><span class="tag">Developer Handoff</span><span class="tag">Agile &amp; Scrum</span><span class="tag">Cross-functional Collaboration</span>
         </div>
       </div>
       <div class="skill-group reveal" data-delay="1">
         <div class="sg-title">Tools & Technologies <span>04</span></div>
         <div class="tags">
-          <span class="tag">Figma</span><span class="tag">FigJam</span><span class="tag">Adobe XD</span><span class="tag">Adobe Photoshop</span><span class="tag">Adobe Illustrator</span><span class="tag">Adobe After Effects</span><span class="tag">Canva</span><span class="tag">PowerPoint</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Git</span>
+          <span class="tag">Figma</span><span class="tag">FigJam</span><span class="tag">Adobe XD</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag">HTML &amp; CSS</span>
         </div>
       </div>
     </div>
@@ -799,6 +884,12 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
     <h2 class="contact-title reveal">LET'S WORK <span class="spin" aria-hidden="true">✦</span><br/>TOGETHER</h2>
     <p class="contact-lead reveal">Open to Product Designer and UI/UX Designer roles, freelance projects and design collaborations. If you're building something complex, let's make it clear.</p>
 
+    <div class="hiring reveal" role="group" aria-label="Hiring details">
+      <div><small>Availability</small>Available immediately<br/><span>Notice period completed.</span></div>
+      <div><small>Preferred locations</small>Hyderabad &amp; Bengaluru<br/><span>Hybrid / On-site · Hyderabad first</span></div>
+      <div><small>Roles</small>Product Designer<br/><span>UX / UI Designer · Enterprise SaaS, AI, FinTech</span></div>
+    </div>
+
     <div class="contact-grid">
       <button class="contact-item reveal" data-copy="venkateshbonam.uxui@gmail.com" aria-label="Copy email address">
         <span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
@@ -812,12 +903,12 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
       </button>
       <div class="contact-item reveal" data-delay="2">
         <span class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <span><span class="ci-label">Location</span><span class="ci-val" style="display:block">Hyderabad, India · Open to remote</span></span>
+        <span><span class="ci-label">Location</span><span class="ci-val" style="display:block">Hyderabad &amp; Bengaluru · Hybrid / On-site</span></span>
       </div>
     </div>
 
     <div class="contact-ctas reveal">
-      <a href="mailto:venkateshbonam.uxui@gmail.com" class="btn btn-primary">Email me ↗</a>
+      <a href="mailto:venkateshbonam.uxui@gmail.com" class="btn btn-primary">Email Me ↗</a>
       <a href="https://www.linkedin.com/in/venkateshb30/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
       <a href="https://www.behance.net/venkateshbonamuxui" target="_blank" rel="noopener" class="btn btn-ghost">Behance ↗</a>
       <a href="https://drive.google.com/file/d/1ArgtVfw0mOZXMZL78979mp6FpP8lOjtZ/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-ghost">Resume ↗</a>
@@ -830,7 +921,7 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
         <a href="https://www.behance.net/venkateshbonamuxui" target="_blank" rel="noopener" class="soc" aria-label="Behance">Bē</a>
         <a href="mailto:venkateshbonam.uxui@gmail.com" class="soc" aria-label="Email">@</a>
       </div>
-      <a href="#hero" class="to-top">Back to top ↑</a>
+      <a href="#hero" class="to-top">Back to Top ↑</a>
     </div>
   </div>
 </footer>
@@ -840,6 +931,19 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
   <button class="modal-close" id="modalClose" aria-label="Close case study">×</button>
   <div class="modal-scroll" id="modalBody"></div>
 </dialog>
+
+<!-- Voice reader controls (shown only while the page is being read aloud) -->
+<div class="reader" id="reader" role="region" aria-label="Page reader controls" hidden>
+  <span class="reader-status" id="readerStatus" role="status" aria-live="polite"></span>
+  <button type="button" class="reader-btn primary" id="readerPause">Pause</button>
+  <button type="button" class="reader-btn" id="readerStop">Stop</button>
+  <select id="readerRate" aria-label="Reading speed">
+    <option value="0.8">Slow</option>
+    <option value="1" selected>Normal</option>
+    <option value="1.25">Fast</option>
+    <option value="1.5">Faster</option>
+  </select>
+</div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1059,18 +1163,9 @@ const PROJECTS = [
   const roles = ['enterprise SaaS', 'AI products', 'FinTech platforms', 'complex workflows', 'design systems'];
   const rot = $('#rotator');
 
-  /* Pause / play animations (WCAG 2.2.2). Starts paused if the OS asks for reduced motion. */
+  /* Animations switch off automatically when the visitor's device asks for reduced motion. */
   const root = document.documentElement;
-  const mBtn = $('#motionToggle');
-  const setMotion = (off) => {
-    root.classList.toggle('motion-off', off);
-    mBtn.setAttribute('aria-pressed', off);
-    mBtn.setAttribute('aria-label', off ? 'Play animations' : 'Pause animations');
-    try { localStorage.setItem('motion', off ? 'off' : 'on'); } catch (e) {}
-  };
-  let savedMotion = null; try { savedMotion = localStorage.getItem('motion'); } catch (e) {}
-  setMotion(savedMotion ? savedMotion === 'off' : reduceMotion);
-  mBtn.addEventListener('click', () => setMotion(!root.classList.contains('motion-off')));
+  root.classList.toggle('motion-off', reduceMotion);
 
   if (rot) {
     let i = 0;
@@ -1092,6 +1187,96 @@ const PROJECTS = [
     : '<span class="wf wf-web"><span class="wf-side"><i></i><i></i><i></i><i></i><i></i></span><span class="wf-main"><span class="wf-top"><i></i><i></i></span><span class="wf-kpis"><i></i><i></i><i></i></span><span class="wf-rows"><i></i><i></i><i></i><i></i></span></span></span>';
   const media = (p) => wireframe(p.wf) + (p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)} — project preview" loading="lazy" onerror="this.remove()"/>` : '');
 
+  /* ── Case-study details (problem, ownership, process, impact) ───────────────
+     Written only from your resume. To show a headline number on a card and in the popup, fill
+     metric + metricLabel, e.g.  metric:'-40%', metricLabel:'time to resolve a case'
+     Leave metric:'' and nothing is shown, so no made-up numbers ever appear. */
+  const STEPS_ENT = [['Understand','Requirements, roles and permissions'],['Structure','Information architecture and user flows'],['Design','Wireframes to high-fidelity UI in Figma'],['Deliver','Prototype, developer handoff and QA review']];
+  const STEPS_RES = [['Research','Personas and user needs'],['Structure','User flows and wireframes'],['Design','High-fidelity UI and prototype'],['Validate','Usability testing, then handoff']];
+  const EXTRA = {
+    'debt-recovery': {
+      problem:'Loan recovery depended on fragmented manual workflows across cases, notices, secured assets, auctions, payments and settlement.',
+      owned:['Product design','UX flows','High-fidelity UI','Design system','Handoff'],
+      steps:STEPS_ENT,
+      impact:'One platform now connects the whole recovery journey, from loan case to settlement, for every role.',
+      metric:'', metricLabel:''
+    },
+    'ai-talent': {
+      problem:'Institutions needed one consistent way to assess employability, track readiness and manage placements for students, colleges and platform admins.',
+      owned:['Product design','UX flows','High-fidelity UI','Multi-role portals','RBAC'],
+      steps:STEPS_ENT,
+      impact:'Eight assessment types and three role-based portals work as one connected platform.',
+      metric:'', metricLabel:''
+    },
+    'pro-marketplace': {
+      problem:'A multi-country professional platform had to combine surveys, benchmarking, opportunities, marketplace services and subscriptions without overwhelming any role.',
+      owned:['Product design','UX flows','High-fidelity UI','RBAC','RTL / Arabic'],
+      steps:STEPS_ENT,
+      impact:'7 roles and 125 privileges are supported across countries, in English and Arabic with full RTL.',
+      metric:'', metricLabel:''
+    },
+    'telecom': {
+      problem:'Telecom complaints were tracked through emails and spreadsheets, which made verification, status tracking and audits slow and error-prone.',
+      owned:['Product design','UX flows','Dashboards','Audit workflows'],
+      steps:STEPS_ENT,
+      impact:'A centralized verification and workflow system replaced email and spreadsheet tracking.',
+      metric:'', metricLabel:''
+    },
+    'secure-storage': {
+      problem:'Customers and internal teams used separate, disconnected processes for onboarding, KYC, vaults, payments and inventory.',
+      owned:['Product design','UX flows','High-fidelity UI','Permissions model'],
+      steps:STEPS_ENT,
+      impact:'One platform covers customer onboarding through to operational reporting, with role, branch and permission based views.',
+      metric:'', metricLabel:''
+    },
+    'logistics': {
+      problem:'Cargo teams needed quotation, booking, route planning, tracking and invoicing in one place for domestic and international operations.',
+      owned:['Product design','Responsive UI','Dashboards','Handoff'],
+      steps:STEPS_ENT,
+      impact:'Quotation to invoicing runs in one responsive workspace, backed by developer-ready handoff materials.',
+      metric:'', metricLabel:''
+    },
+    'iot': {
+      problem:'Field operators controlling Bluetooth industrial equipment need fast, unambiguous controls in high-stakes environments.',
+      owned:['Mobile UX','20+ screens','Safety-critical UI','Alerts'],
+      steps:STEPS_ENT,
+      impact:'20+ screens built around a clear information hierarchy and minimal cognitive load for operators under pressure.',
+      metric:'', metricLabel:''
+    },
+    'fitness': {
+      problem:'People with different ages, goals and fitness levels needed workout plans that adapt to them, not a one-size-fits-all app.',
+      owned:['UX research','Personas','User flows','Prototype','Usability testing'],
+      steps:STEPS_RES,
+      impact:'Designs were validated through usability testing with 5–8 users per round, across 3 user segments and 8+ user flows.',
+      metric:'', metricLabel:''
+    },
+    'wearable': {
+      problem:'People working in high-temperature environments need to read hydration and capacity status instantly and without confusion.',
+      owned:['Wearable UX','Alert system','Android + iOS specs','Accessibility'],
+      steps:STEPS_RES,
+      impact:'A 3-tier alert system (safe, caution, danger) makes status unambiguous, with WCAG 2.1 principles applied across components.',
+      metric:'', metricLabel:''
+    },
+    'events': {
+      problem:'Booking, reservations and decor browsing lived in three separate flows, which made event planning harder than it needed to be.',
+      owned:['Information architecture','User flows','High-fidelity UI','Handoff'],
+      steps:STEPS_RES,
+      impact:'Three separate flows became one journey, delivered from brief to developer handoff in 6 weeks.',
+      metric:'', metricLabel:''
+    }
+  };
+  PROJECTS.forEach(p => Object.assign(p, EXTRA[p.id] || {}));
+  /* Scannable numbers per card: only figures that are in your resume */
+  const FACTS = {
+    'debt-recovery':['Case 360','Auction Bazaar'],
+    'ai-talent':['8 assessment types','3 role portals'],
+    'pro-marketplace':['7 roles','125 privileges'],
+    'iot':['20+ screens'],
+    'fitness':['3 user segments','8+ user flows'],
+    'wearable':['3-tier alerts'],
+    'events':['3 flows → 1 journey','6 weeks']
+  };
+
   /* Render project cards */
   const grid = $('#projectsGrid');
   grid.innerHTML = PROJECTS.map((p, i) => `
@@ -1101,6 +1286,9 @@ const PROJECTS = [
       <span class="pc-cat">${esc(p.cat)}</span>
       <span class="pc-title">${esc(p.title)}</span>
       <span class="pc-summary">${esc(p.summary)}</span>
+      <span class="pc-role">${esc(p.company === 'GeekBull Consulting' ? 'UX Designer' : 'Product Designer')} · ${esc(p.company)}</span>
+      ${FACTS[p.id] ? `<span class="pc-facts">${FACTS[p.id].map(f => `<b>${esc(f)}</b>`).join('')}</span>` : ''}
+      ${p.impact ? `<span class="pc-impact"><b>Impact</b>${p.metric ? `<span class="pc-metric">${esc(p.metric)}</span>` : ''}${esc(p.metric && p.metricLabel ? p.metricLabel : p.impact)}</span>` : ''}
       <span class="pc-foot">
         <span class="pc-chips">${p.chips.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</span>
         <span class="pc-open" aria-hidden="true">↗</span>
@@ -1134,7 +1322,7 @@ const PROJECTS = [
   const openCase = (id) => {
     const p = PROJECTS.find(x => x.id === id); if (!p) return;
     const behanceUrl = p.behance || BEHANCE;
-    const behanceLabel = p.behance ? 'View full case study on Behance ↗' : 'View more on Behance ↗';
+    const behanceLabel = p.behance ? 'View Full Case Study on Behance ↗' : 'View More on Behance ↗';
     body.innerHTML = `
       <div class="m-cat">${esc(p.cat)}</div>
       <h3 class="m-title" id="mTitle">${esc(p.title)}</h3>
@@ -1146,8 +1334,12 @@ const PROJECTS = [
       <div class="m-hero">${media(p)}</div>
       <h4 class="m-h">Overview</h4>
       <p class="m-overview">${esc(p.overview)}</p>
-      <h4 class="m-h">What I designed</h4>
+      ${p.problem ? `<h4 class="m-h">The problem</h4><p class="m-overview">${esc(p.problem)}</p>` : ''}
+      ${p.owned ? `<h4 class="m-h">What I owned</h4><div class="m-tags" style="margin:.2rem 0 0">${p.owned.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>` : ''}
+      ${p.steps ? `<h4 class="m-h">My process</h4><ol class="m-steps">${p.steps.map(s => `<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('')}</ol>` : ''}
+      <h4 class="m-h">The solution</h4>
       <ul class="m-list">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+      ${p.impact ? `<h4 class="m-h">Impact</h4><p class="m-impact">${p.metric ? `<strong class="pc-metric">${esc(p.metric)}</strong> ${esc(p.metricLabel || '')}<br/>` : ''}${esc(p.impact)}</p>` : ''}
       <div class="m-tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       <div class="m-actions">
         <a href="${esc(behanceUrl)}" target="_blank" rel="noopener" class="btn btn-primary">${behanceLabel}</a>
@@ -1173,6 +1365,123 @@ const PROJECTS = [
     if (navigator.clipboard) navigator.clipboard.writeText(v).then(done).catch(() => showToast(v));
     else showToast(v);
   }));
+
+  /* Listen to this page — voice reader (Web Speech API). Speaks only after the visitor clicks "Listen",
+     and can be paused or stopped at any time (WCAG 1.4.2). */
+  const listenBtn = $('#listenToggle'), reader = $('#reader'), rStatus = $('#readerStatus'),
+        rPause = $('#readerPause'), rStop = $('#readerStop'), rRate = $('#readerRate');
+  const tts = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+  if (!tts) {
+    listenBtn.hidden = true;            // browser can't speak: hide the button instead of showing a broken one
+  } else {
+    const SEL = 'h1,h2,h3,h4,p,li,blockquote,figcaption,.stats > div,.skill-group,.process-step,.pc-title,.pc-summary,.tl-period,.tl-co,.ic-label,.ic-title,.ic-sub,.lang-row';
+    let segs = [], idx = 0, run = 0, state = 'idle', voice = null, keep = null, marked = null;
+
+    const pickVoice = () => {
+      const vs = tts.getVoices();
+      voice = vs.find(v => /^en[-_]IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+    };
+    pickVoice();
+    if (tts.onvoiceschanged !== undefined) tts.onvoiceschanged = pickVoice;
+
+    // Say "Artificial Intelligence" instead of letting the voice mispronounce "AI" (also handles "AI8", "AI-enabled")
+    const speakable = (s) => s.replace(/\bAI(?=\b|\d)/g, 'Artificial Intelligence ').replace(/\bUI\/UX\b/g, 'U I U X');
+    const clean = (s) => speakable(s).replace(/[↗↓↑→✦]/g, '').replace(/\s*[·•]\s*/g, ', ').replace(/\s+/g, ' ').trim();
+    const textOf = (el) => {
+      const c = el.cloneNode(true);
+      c.querySelectorAll('[aria-hidden="true"],.sr-only,script,style').forEach(n => n.remove());
+      c.querySelectorAll('br').forEach(b => b.replaceWith(' '));
+      return clean(c.textContent);
+    };
+    const segText = (el) => {
+      if (el.matches('.stats > div')) {
+        const n = el.querySelector('[data-count]'), l = el.querySelector('.stat-label');
+        return clean(`${n ? n.dataset.count : ''} plus ${l ? l.textContent : ''}`);
+      }
+      if (el.matches('.skill-group')) {
+        const t = el.querySelector('.sg-title');
+        const title = t ? clean(t.firstChild.textContent) : '';
+        return clean(`${title}: ${$$('.tag', el).map(x => x.textContent.trim()).join(', ')}`);
+      }
+      if (el.matches('.process-step')) {
+        const n = el.querySelector('.ps-name'), d = el.querySelector('.ps-desc');
+        return clean(`${n ? n.textContent : ''}. ${d ? d.textContent : ''}`);
+      }
+      return textOf(el);
+    };
+    const buildSegments = () => {
+      const out = [];
+      ['hero', 'work', 'experience', 'skills', 'process', 'about', 'contact'].forEach(id => {
+        const sec = document.getElementById(id); if (!sec) return;
+        $$(SEL, sec).forEach(el => {
+          if (el.closest('[aria-hidden="true"],dialog,.sr-only,noscript,.marquee,.is-hidden,.reader')) return;
+          const up = el.parentElement && el.parentElement.closest(SEL);
+          if (up && sec.contains(up)) return;               // avoid reading nested text twice
+          const text = segText(el);
+          if (text.length > 1) out.push({ el: el.closest('.project-card') || el, text });
+        });
+      });
+      return out;
+    };
+
+    const mark = (el) => {
+      if (el === marked) return;
+      if (marked) marked.classList.remove('reading');
+      marked = el;
+      if (!el) return;
+      el.classList.add('reading');
+      el.scrollIntoView({ block: 'center', behavior: (reduceMotion || root.classList.contains('motion-off')) ? 'auto' : 'smooth' });
+    };
+    const ui = (s) => {
+      state = s;
+      const on = s !== 'idle';
+      reader.hidden = !on;
+      listenBtn.setAttribute('aria-pressed', on);
+      rPause.textContent = s === 'paused' ? 'Resume' : 'Pause';
+      rStatus.textContent = s === 'paused' ? 'Reading paused' : (s === 'playing' ? 'Reading page aloud' : '');
+    };
+    const speakFrom = (i) => {
+      const my = ++run;                                       // invalidates any earlier queue
+      tts.cancel();
+      idx = i;
+      const next = () => {
+        if (my !== run) return;
+        if (idx >= segs.length) { stop(true); return; }
+        const seg = segs[idx];
+        mark(seg.el);
+        const u = new SpeechSynthesisUtterance(seg.text);
+        keep = u;                                             // keep a reference so the browser doesn't drop it
+        u.rate = parseFloat(rRate.value) || 1;
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = 'en-IN'; }
+        const advance = () => { if (my !== run) return; idx++; next(); };
+        u.onend = advance;
+        u.onerror = (e) => { if (e.error === 'canceled' || e.error === 'interrupted') return; advance(); };
+        tts.speak(u);
+      };
+      setTimeout(next, 80);
+    };
+    const stop = (finished) => {
+      run++; tts.cancel(); mark(null); ui('idle');
+      if (finished) showToast('Finished reading'); else listenBtn.focus();
+    };
+    const start = () => {
+      segs = buildSegments();
+      if (!segs.length) { showToast('Nothing to read'); return; }
+      ui('playing');
+      speakFrom(0);
+      rPause.focus();
+    };
+
+    listenBtn.addEventListener('click', () => state === 'idle' ? start() : stop(false));
+    rPause.addEventListener('click', () => {
+      if (state === 'playing') { run++; tts.cancel(); ui('paused'); }
+      else if (state === 'paused') { ui('playing'); speakFrom(idx); }
+    });
+    rStop.addEventListener('click', () => stop(false));
+    rRate.addEventListener('change', () => { if (state === 'playing') speakFrom(idx); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state !== 'idle' && !modal.open) stop(false); });
+    window.addEventListener('pagehide', () => tts.cancel());
+  }
 
   /* Scroll reveal */
   const reveals = $$('.reveal');

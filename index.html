@@ -195,6 +195,61 @@ html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation:n
 .m-steps b{display:block;color:var(--t1);font-size:.82rem}
 .m-impact{padding:1rem 1.2rem;border-radius:12px;background:var(--rdim);border:1px solid var(--rmid);font-size:.92rem;line-height:1.7}
 @media (max-width:760px){.m-grid{grid-template-columns:1fr}.m-steps{grid-template-columns:1fr 1fr}}
+/* Split-flap hero name (original text stays in the page for screen readers and the Listen button) */
+.flap-src{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.flap-vis{display:flex;flex-direction:column;align-items:flex-start;gap:.12em;line-height:1;letter-spacing:-.02em}
+.flap-row{display:flex;flex-wrap:nowrap}
+.hero-name.is-flap{font-size:min(8.4cqw,5rem)}
+.flap-vis .sf{position:relative;display:inline-block;margin-right:.03em;perspective:400px;background:#161616;color:#F0F0F0;border-radius:.09em;padding:0 .05em;line-height:1.05;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
+.flap-vis .sf .ghost{display:block;visibility:hidden}
+.flap-vis .sf i{position:absolute;left:0;right:0;overflow:hidden;font-style:normal;background:#161616;backface-visibility:hidden}
+.flap-vis .sf i b{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.flap-vis .sf .t,.flap-vis .sf .ft{top:0;height:50%;border-radius:.09em .09em 0 0;transform-origin:50% 100%}
+.flap-vis .sf .b,.flap-vis .sf .fb{bottom:0;height:50%;border-radius:0 0 .09em .09em;transform-origin:50% 0}
+.flap-vis .sf .t b,.flap-vis .sf .ft b{top:0}
+.flap-vis .sf .b b,.flap-vis .sf .fb b{bottom:0}
+.flap-vis .sf::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#000;z-index:5}
+.flap-vis .sf .ft{z-index:3}.flap-vis .sf .fb{z-index:2;transform:rotateX(90deg)}
+.flap-vis .flap-row.red .sf,.flap-vis .flap-row.red .sf i{background:#D41F34;color:#fff}
+.flap-vis .flap-row.red .sf::after{background:rgba(0,0,0,.45)}
+/* Animated desk scene (inline SVG, original artwork) */
+.desk-section{padding:6rem 0 0}
+.desk-card{margin-top:2rem;padding:clamp(1rem,3vw,2rem) clamp(.5rem,2vw,1.5rem) 1.2rem;border-radius:24px;border:1px solid var(--b1);background:radial-gradient(ellipse 60% 50% at 50% 0%,var(--rdim),transparent 70%),var(--s1);overflow:hidden}
+.desk-svg{display:block;width:100%;height:auto;max-width:1000px;margin:0 auto}
+.desk-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.8rem}
+.desk-legend li{display:flex;align-items:center;gap:.45rem;font-size:.76rem;font-weight:600;color:var(--t2);padding:.3rem .8rem .3rem .35rem;border-radius:50px;border:1px solid var(--b2)}
+.desk-legend b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#D41F34;color:#fff;font-size:.66rem}
+.desk-svg text{font-family:var(--sans)}
+.desk-svg{--lamp:rgba(255,214,120,.34);--wood:#B98A4E}
+html.light-theme .desk-svg{--lamp:rgba(255,196,80,.4)}
+.dk-sway{transform-origin:500px 0;animation:dkSway 5s ease-in-out infinite}
+@keyframes dkSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.dk-glow{animation:dkGlow 3.4s ease-in-out infinite}
+@keyframes dkGlow{0%,100%{opacity:.7}50%{opacity:1}}
+.dk-sec{transform-origin:830px 90px;animation:dkSpin 12s linear infinite}
+.dk-min{transform-origin:830px 90px;animation:dkSpin 240s linear infinite}
+.dk-hr{transform-origin:830px 90px;animation:dkSpin 2880s linear infinite}
+@keyframes dkSpin{to{transform:rotate(360deg)}}
+.dk-leaf{transform-origin:142px 336px;animation:dkLeaf 4s ease-in-out infinite alternate}
+@keyframes dkLeaf{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+.dk-bar{transform-box:fill-box;transform-origin:50% 100%;animation:dkBar 3.6s ease-in-out infinite}
+@keyframes dkBar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.dk-line{stroke-dasharray:100;animation:dkDraw 5s ease-in-out infinite}
+@keyframes dkDraw{0%{stroke-dashoffset:100}60%,100%{stroke-dashoffset:0}}
+.dk-cursor{animation:dkCursor 7s ease-in-out infinite}
+@keyframes dkCursor{0%,100%{transform:translate(0,0)}30%{transform:translate(110px,22px)}60%{transform:translate(50px,62px)}}
+.dk-scroll{animation:dkScroll 6s ease-in-out infinite}
+@keyframes dkScroll{0%,10%{transform:translateY(0)}50%,60%{transform:translateY(-52px)}100%{transform:translateY(0)}}
+.dk-pulse{animation:dkPulse 2.8s ease-in-out infinite}
+@keyframes dkPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.dk-steam{animation:dkSteam 3s ease-in-out infinite}
+@keyframes dkSteam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-12px)}}
+.dk-lift{transform-box:fill-box;transform-origin:center;animation:dkLift 3.2s ease-in-out infinite}
+@keyframes dkLift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(-3deg)}}
+.dk-shadow{transform-box:fill-box;transform-origin:center;animation:dkShadow 3.2s ease-in-out infinite}
+@keyframes dkShadow{0%,100%{transform:scaleX(1);opacity:.35}50%{transform:scaleX(.8);opacity:.2}}
+.dk-ring{transform-box:fill-box;transform-origin:center;animation:dkRing 2.4s ease-out infinite}
+@keyframes dkRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
 /* Hiring block */
 .hiring{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:0 0 2.5rem;padding:1.4rem 1.5rem;border-radius:16px;border:1px solid var(--rmid);background:var(--rdim)}
 .hiring div{font-size:.92rem;font-weight:600;line-height:1.5}
@@ -584,7 +639,7 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
         <li>Enterprise SaaS</li><li>AI products</li><li>FinTech</li><li>Design systems</li>
       </ul>
       <p class="hero-bio reveal" data-delay="2">
-        Product Designer &amp; UI/UX Designer with <strong>4+ years</strong> of experience designing <strong>enterprise SaaS platforms, AI-powered products and mobile applications</strong>, turning complex, multi-role business requirements into clear, scalable experiences.
+        Product Designer &amp; UI/UX Designer with <strong>4+ years</strong> of experience designing <strong>enterprise SaaS platforms, AI-powered products and mobile applications</strong>. I simplify complex, multi-role business requirements into <strong>clean, intuitive interfaces</strong> and <strong>scalable, user-centred design solutions</strong>.
       </p>
       <div class="hero-ctas reveal" data-delay="2">
         <a href="#work" class="btn btn-primary">View Case Studies ↓</a>
@@ -872,6 +927,196 @@ dialog#caseModal[open]{animation:mIn .4s var(--out)}
         <div class="lang-row">English <span>Professional proficiency</span></div>
         <div class="lang-row">Telugu <span>Native</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ANIMATED DESK ═══════════ -->
+<section id="desk" class="desk-section" aria-labelledby="deskTitle">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Behind the Screens</div>
+      <h2 class="section-title" id="deskTitle">Designed for every screen,<br/><em>from desk to pocket.</em></h2>
+      <p class="section-sub">Desktop, laptop, tablet and mobile: every product I design is responsive from the first wireframe.</p>
+    </div>
+    <div class="desk-card reveal" data-delay="1">
+      <svg class="desk-svg" viewBox="0 0 1000 500" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="dkLamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lamp)"/><stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/></linearGradient>
+          <clipPath id="dkScreen"><rect x="370" y="180" width="260" height="135" rx="3"/></clipPath>
+          <clipPath id="dkPhone"><rect x="866" y="282" width="28" height="62" rx="3"/></clipPath>
+        </defs>
+
+        <!-- floor -->
+        <line x1="40" y1="470" x2="960" y2="470" stroke="var(--b2)" stroke-width="2"/>
+
+        <!-- wall: calendar (January 2027) -->
+        <g>
+          <rect x="100" y="30" width="136" height="138" rx="8" fill="var(--bg)" stroke="var(--b2)"/>
+          <path d="M100 38a8 8 0 0 1 8-8h120a8 8 0 0 1 8 8v18H100z" fill="#D41F34"/>
+          <text x="168" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" letter-spacing="1.2">JANUARY 2027</text>
+          <g font-size="7.5" fill="var(--t3)" text-anchor="middle" font-weight="600">
+            <text x="114" y="70">S</text><text x="130" y="70">M</text><text x="146" y="70">T</text><text x="162" y="70">W</text><text x="178" y="70">T</text><text x="194" y="70">F</text><text x="210" y="70">S</text>
+          </g>
+          <g font-size="8" fill="var(--t2)" text-anchor="middle">
+            <text x="194" y="84">1</text><text x="210" y="84">2</text>
+            <text x="114" y="98">3</text><text x="130" y="98">4</text><text x="146" y="98">5</text><text x="162" y="98">6</text><text x="178" y="98">7</text><text x="194" y="98">8</text><text x="210" y="98">9</text>
+            <text x="114" y="112">10</text><text x="130" y="112">11</text><text x="146" y="112">12</text><text x="162" y="112">13</text><text x="178" y="112">14</text><text x="194" y="112">15</text><text x="210" y="112">16</text>
+            <text x="114" y="126">17</text><text x="130" y="126">18</text><text x="146" y="126">19</text><text x="162" y="126">20</text><text x="178" y="126">21</text><text x="194" y="126">22</text><text x="210" y="126">23</text>
+            <text x="114" y="140">24</text><text x="130" y="140">25</text><text x="146" y="140">26</text><text x="162" y="140">27</text><text x="178" y="140">28</text><text x="194" y="140">29</text><text x="210" y="140">30</text>
+            <text x="114" y="154">31</text>
+          </g>
+          <circle cx="130" cy="95.5" r="8" fill="none" stroke="#D41F34" stroke-width="1.5"/>
+          <circle class="dk-ring" cx="130" cy="95.5" r="8" fill="none" stroke="#D41F34" stroke-width="1.5"/>
+        </g>
+
+        <!-- wall: clock -->
+        <g>
+          <circle cx="830" cy="90" r="38" fill="var(--bg)" stroke="var(--b2)" stroke-width="3"/>
+          <g stroke="var(--t3)" stroke-width="2" stroke-linecap="round">
+            <line x1="830" y1="58" x2="830" y2="64"/><line x1="830" y1="116" x2="830" y2="122"/><line x1="798" y1="90" x2="804" y2="90"/><line x1="856" y1="90" x2="862" y2="90"/>
+          </g>
+          <line class="dk-hr" x1="830" y1="90" x2="830" y2="72" stroke="var(--t1)" stroke-width="3.5" stroke-linecap="round"/>
+          <line class="dk-min" x1="830" y1="90" x2="830" y2="62" stroke="var(--t1)" stroke-width="2.5" stroke-linecap="round"/>
+          <line class="dk-sec" x1="830" y1="98" x2="830" y2="60" stroke="#D41F34" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="830" cy="90" r="3.5" fill="#D41F34"/>
+        </g>
+
+        <!-- wall: framed print -->
+        <g>
+          <rect x="900" y="50" width="64" height="86" rx="4" fill="var(--bg)" stroke="var(--b2)" stroke-width="2"/>
+          <rect x="908" y="58" width="48" height="34" rx="2" fill="#D41F34" opacity=".85"/>
+          <rect x="908" y="100" width="48" height="4" rx="2" fill="var(--b2)"/><rect x="908" y="110" width="34" height="4" rx="2" fill="var(--b2)"/><rect x="908" y="120" width="40" height="4" rx="2" fill="var(--b2)"/>
+        </g>
+
+        <!-- hanging lamp (sways, light flickers softly) -->
+        <g class="dk-sway">
+          <path class="dk-glow" d="M474 108 L526 108 L700 360 L300 360 Z" fill="url(#dkLamp)"/>
+          <line x1="500" y1="0" x2="500" y2="62" stroke="var(--t3)" stroke-width="2"/>
+          <path d="M472 106 L486 62 H514 L528 106 Z" fill="var(--t1)" opacity=".92"/>
+          <ellipse cx="500" cy="107" rx="15" ry="5" fill="#FFD98A"/>
+        </g>
+
+        <!-- desk -->
+        <g>
+          <line x1="150" y1="372" x2="128" y2="470" stroke="var(--t3)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="850" y1="372" x2="872" y2="470" stroke="var(--t3)" stroke-width="6" stroke-linecap="round"/>
+          <rect x="700" y="374" width="130" height="78" rx="4" fill="var(--s3)" stroke="var(--b2)"/>
+          <rect x="722" y="392" width="86" height="6" rx="3" fill="var(--t3)"/><rect x="722" y="424" width="86" height="6" rx="3" fill="var(--t3)"/>
+          <rect x="90" y="358" width="820" height="16" rx="4" fill="var(--wood)"/>
+        </g>
+
+        <!-- plant (leaves sway) -->
+        <g>
+          <g class="dk-leaf"><path d="M142 336 C132 318 128 298 136 280 C150 296 152 318 142 336Z" fill="#2FB67C"/></g>
+          <g class="dk-leaf" style="animation-delay:-1.3s"><path d="M142 336 C150 322 166 310 184 308 C176 326 160 336 142 336Z" fill="#25966A"/></g>
+          <g class="dk-leaf" style="animation-delay:-2.4s"><path d="M142 336 C134 324 118 316 100 316 C106 332 122 338 142 336Z" fill="#2FB67C" opacity=".9"/></g>
+          <path d="M122 336 H162 L156 358 H128 Z" fill="#D41F34"/>
+        </g>
+
+        <!-- books -->
+        <rect x="204" y="344" width="70" height="14" rx="2" fill="#D41F34" opacity=".85"/>
+        <rect x="210" y="332" width="58" height="12" rx="2" fill="var(--t2)" opacity=".55"/>
+
+        <!-- tablet -->
+        <g>
+          <rect x="282" y="266" width="62" height="92" rx="7" fill="var(--s1)" stroke="var(--b2)" stroke-width="1.5"/>
+          <rect x="287" y="272" width="52" height="80" rx="3" fill="var(--bg)"/>
+          <rect class="dk-pulse" x="292" y="278" width="20" height="18" rx="2" fill="#D41F34"/>
+          <rect class="dk-pulse" style="animation-delay:-.7s" x="316" y="278" width="20" height="18" rx="2" fill="var(--b2)"/>
+          <rect class="dk-pulse" style="animation-delay:-1.4s" x="292" y="300" width="20" height="18" rx="2" fill="var(--b2)"/>
+          <rect class="dk-pulse" style="animation-delay:-2.1s" x="316" y="300" width="20" height="18" rx="2" fill="#D41F34" opacity=".7"/>
+          <rect class="dk-pulse" style="animation-delay:-1s" x="292" y="322" width="44" height="22" rx="2" fill="var(--b2)"/>
+        </g>
+
+        <!-- desktop monitor -->
+        <g>
+          <rect x="470" y="334" width="60" height="22" fill="var(--s3)"/>
+          <rect x="450" y="354" width="100" height="5" rx="2.5" fill="var(--t3)"/>
+          <rect x="360" y="170" width="280" height="165" rx="10" fill="var(--s1)" stroke="var(--b2)" stroke-width="1.5"/>
+          <rect x="370" y="180" width="260" height="135" rx="3" fill="var(--bg)"/>
+          <g clip-path="url(#dkScreen)">
+            <rect x="370" y="180" width="44" height="135" fill="var(--s2)"/>
+            <rect x="378" y="190" width="28" height="6" rx="3" fill="#D41F34"/>
+            <rect x="378" y="206" width="28" height="5" rx="2.5" fill="var(--b2)"/><rect x="378" y="220" width="28" height="5" rx="2.5" fill="var(--b2)"/><rect x="378" y="234" width="28" height="5" rx="2.5" fill="var(--b2)"/>
+            <rect x="424" y="188" width="90" height="8" rx="4" fill="var(--b2)"/>
+            <rect x="590" y="188" width="30" height="8" rx="4" fill="#D41F34"/>
+            <g fill="var(--s1)" stroke="var(--b2)">
+              <rect x="424" y="206" width="60" height="34" rx="4"/><rect x="492" y="206" width="60" height="34" rx="4"/><rect x="560" y="206" width="60" height="34" rx="4"/>
+            </g>
+            <g fill="var(--t2)" opacity=".6"><rect x="432" y="214" width="24" height="5" rx="2"/><rect x="500" y="214" width="24" height="5" rx="2"/><rect x="568" y="214" width="24" height="5" rx="2"/></g>
+            <rect x="432" y="224" width="38" height="8" rx="2" fill="#D41F34"/>
+            <rect x="500" y="224" width="30" height="8" rx="2" fill="var(--t1)" opacity=".9"/>
+            <rect x="568" y="224" width="34" height="8" rx="2" fill="var(--t1)" opacity=".9"/>
+            <rect x="424" y="248" width="196" height="60" rx="5" fill="var(--s1)" stroke="var(--b2)"/>
+            <g fill="var(--b2)">
+              <rect class="dk-bar" x="436" y="278" width="10" height="22" rx="2"/>
+              <rect class="dk-bar" style="animation-delay:-.5s" x="454" y="266" width="10" height="34" rx="2"/>
+              <rect class="dk-bar" style="animation-delay:-1s" x="472" y="274" width="10" height="26" rx="2"/>
+              <rect class="dk-bar" style="animation-delay:-1.5s" x="490" y="260" width="10" height="40" rx="2"/>
+              <rect class="dk-bar" style="animation-delay:-2s" x="508" y="270" width="10" height="30" rx="2"/>
+              <rect class="dk-bar" style="animation-delay:-2.5s" x="526" y="264" width="10" height="36" rx="2"/>
+              <rect class="dk-bar" style="animation-delay:-3s" x="544" y="272" width="10" height="28" rx="2"/>
+            </g>
+            <path class="dk-line" pathLength="100" d="M432 285 C460 262 480 290 510 270 S570 256 612 266" fill="none" stroke="#D41F34" stroke-width="2" stroke-linecap="round"/>
+            <g class="dk-cursor"><path d="M455 225 v14 l4 -4 l3 7 l3 -1.4 l-3 -7 h5 z" fill="var(--t1)" stroke="var(--bg)" stroke-width="1"/></g>
+          </g>
+        </g>
+
+        <!-- mug + steam -->
+        <g>
+          <rect x="656" y="334" width="26" height="26" rx="4" fill="var(--s1)" stroke="var(--b2)" stroke-width="1.5"/>
+          <path d="M682 340 q10 0 10 8 t-10 8" fill="none" stroke="var(--b2)" stroke-width="2.5"/>
+          <path class="dk-steam" d="M664 330 q-4 -6 0 -12" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"/>
+          <path class="dk-steam" style="animation-delay:-1.5s" d="M674 330 q-4 -6 0 -12" fill="none" stroke="var(--t3)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+
+        <!-- laptop -->
+        <g>
+          <rect x="704" y="268" width="124" height="84" rx="6" fill="var(--s1)" stroke="var(--b2)" stroke-width="1.5"/>
+          <rect x="710" y="274" width="112" height="72" rx="3" fill="var(--bg)"/>
+          <rect x="716" y="280" width="60" height="6" rx="3" fill="var(--b2)"/>
+          <rect class="dk-pulse" x="716" y="292" width="60" height="24" rx="3" fill="#D41F34" opacity=".85"/>
+          <rect class="dk-pulse" style="animation-delay:-1s" x="782" y="292" width="34" height="24" rx="3" fill="var(--b2)"/>
+          <rect class="dk-pulse" style="animation-delay:-.4s" x="716" y="322" width="26" height="16" rx="2" fill="var(--b2)"/>
+          <rect class="dk-pulse" style="animation-delay:-1.2s" x="746" y="322" width="26" height="16" rx="2" fill="var(--b2)"/>
+          <rect class="dk-pulse" style="animation-delay:-2s" x="776" y="322" width="40" height="16" rx="2" fill="var(--b2)"/>
+          <path d="M692 352 H840 L834 359 H698 Z" fill="var(--s3)" stroke="var(--b2)"/>
+        </g>
+
+        <!-- phone on stand -->
+        <g>
+          <path d="M856 358 L866 346 H894 L904 358 Z" fill="var(--s3)" stroke="var(--b2)"/>
+          <rect x="862" y="276" width="36" height="74" rx="7" fill="var(--s1)" stroke="var(--b2)" stroke-width="1.5"/>
+          <rect x="866" y="282" width="28" height="62" rx="3" fill="var(--bg)"/>
+          <g clip-path="url(#dkPhone)"><g class="dk-scroll">
+            <rect x="869" y="286" width="22" height="14" rx="2" fill="#D41F34"/>
+            <rect x="869" y="306" width="22" height="14" rx="2" fill="var(--b2)"/><rect x="869" y="326" width="22" height="14" rx="2" fill="var(--b2)"/>
+            <rect x="869" y="346" width="22" height="14" rx="2" fill="#D41F34" opacity=".7"/><rect x="869" y="366" width="22" height="14" rx="2" fill="var(--b2)"/><rect x="869" y="386" width="22" height="14" rx="2" fill="var(--b2)"/>
+          </g></g>
+        </g>
+
+        <!-- numbered badges -->
+        <g font-size="10" font-weight="700" fill="#fff" text-anchor="middle">
+          <g><circle class="dk-ring" cx="313" cy="258" r="9" fill="#D41F34"/><circle cx="313" cy="258" r="9" fill="#D41F34"/><text x="313" y="261.5">1</text></g>
+          <g><circle class="dk-ring" cx="652" cy="168" r="9" fill="#D41F34" style="animation-delay:-.6s"/><circle cx="652" cy="168" r="9" fill="#D41F34"/><text x="652" y="171.5">2</text></g>
+          <g><circle class="dk-ring" cx="766" cy="259" r="9" fill="#D41F34" style="animation-delay:-1.2s"/><circle cx="766" cy="259" r="9" fill="#D41F34"/><text x="766" y="262.5">3</text></g>
+          <g><circle class="dk-ring" cx="880" cy="268" r="9" fill="#D41F34" style="animation-delay:-1.8s"/><circle cx="880" cy="268" r="9" fill="#D41F34"/><text x="880" y="271.5">4</text></g>
+        </g>
+
+        <!-- dumbbell on the floor -->
+        <ellipse class="dk-shadow" cx="500" cy="472" rx="80" ry="4" fill="#000"/>
+        <g class="dk-lift">
+          <rect x="450" y="445" width="100" height="6" rx="3" fill="var(--t2)"/>
+          <rect x="428" y="426" width="14" height="44" rx="3" fill="#D41F34"/>
+          <rect x="442" y="433" width="10" height="30" rx="2" fill="var(--t3)"/>
+          <rect x="548" y="433" width="10" height="30" rx="2" fill="var(--t3)"/>
+          <rect x="558" y="426" width="14" height="44" rx="3" fill="#D41F34"/>
+        </g>
+      </svg>
+      <ul class="desk-legend" aria-label="Screens I design for">
+        <li><b>1</b>Tablet</li><li><b>2</b>Desktop</li><li><b>3</b>Laptop</li><li><b>4</b>Mobile</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -1411,7 +1656,7 @@ const PROJECTS = [
     };
     const buildSegments = () => {
       const out = [];
-      ['hero', 'work', 'experience', 'skills', 'process', 'about', 'contact'].forEach(id => {
+      ['hero', 'work', 'experience', 'skills', 'process', 'about', 'desk', 'contact'].forEach(id => {
         const sec = document.getElementById(id); if (!sec) return;
         $$(SEL, sec).forEach(el => {
           if (el.closest('[aria-hidden="true"],dialog,.sr-only,noscript,.marquee,.is-hidden,.reader')) return;
@@ -1482,6 +1727,68 @@ const PROJECTS = [
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && state !== 'idle' && !modal.open) stop(false); });
     window.addEventListener('pagehide', () => tts.cancel());
   }
+
+  /* Split-flap name: letters flip like paper cards until they land on the right one.
+     Skipped when the visitor prefers reduced motion; the plain name is then shown as normal text. */
+  (function(){
+    const h1 = $('.hero-name');
+    if (!h1 || reduceMotion || !Element.prototype.animate) return;
+    const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const wait = (ms) => new Promise(r => setTimeout(r, ms));
+    const pick = () => ALPHA[Math.floor(Math.random() * ALPHA.length)];
+
+    // keep the real text for screen readers / Listen, hide it visually, add the animated copy
+    const src = document.createElement('span'); src.className = 'flap-src';
+    while (h1.firstChild) src.appendChild(h1.firstChild);
+    src.textContent = 'Venkatesh Bonam';
+    const vis = document.createElement('div'); vis.className = 'flap-vis'; vis.setAttribute('aria-hidden', 'true');
+    h1.append(src, vis); h1.classList.add('is-flap');
+
+    const half = (cls, t) => { const i = document.createElement('i'); i.className = cls; i.innerHTML = '<b>' + t + '</b>'; return i; };
+    const cells = [];
+    [['VENKATESH', false], ['BONAM', true]].forEach(([word, red]) => {
+      const row = document.createElement('div'); row.className = 'flap-row' + (red ? ' red' : '');
+      [...word].forEach(ch => {
+        const el = document.createElement('span'); el.className = 'sf';
+        const g = document.createElement('span'); g.className = 'ghost'; g.textContent = ch;
+        const t = half('t', ch), b = half('b', ch), ft = half('ft', ch), fb = half('fb', ch);
+        el.append(g, t, b, ft, fb); row.appendChild(el);
+        cells.push({ el, t, b, ft, fb, ch });
+      });
+      vis.appendChild(row);
+    });
+    const setH = (i, v) => { i.firstChild.textContent = v; };
+    const sizeHalves = () => cells.forEach(c => {
+      const h = c.el.getBoundingClientRect().height;
+      [c.t, c.b, c.ft, c.fb].forEach(i => { i.firstChild.style.height = h + 'px'; });
+    });
+    async function flip(c, from, to, dur) {
+      setH(c.t, to); setH(c.ft, from); setH(c.fb, to); setH(c.b, from);
+      const a1 = c.ft.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }], { duration: dur, easing: 'ease-in', fill: 'forwards' });
+      const a2 = c.fb.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }], { duration: dur, delay: dur, easing: 'ease-out', fill: 'forwards' });
+      await a2.finished;
+      setH(c.b, to); setH(c.ft, to); setH(c.fb, to);        // at rest every half shows the new letter
+      a1.cancel(); a2.cancel();
+    }
+    const start = async () => {
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+      sizeHalves();
+      cells.forEach(c => [c.t, c.b, c.ft, c.fb].forEach(i => setH(i, ' ')));
+      await Promise.all(cells.map(async (c, i) => {
+        await wait(i * 100);
+        const steps = 6 + Math.floor(Math.random() * 6);
+        let cur = ' ';
+        for (let s = 0; s < steps; s++) {
+          const nx = s === steps - 1 ? c.ch : pick();
+          await flip(c, cur, nx, 50); cur = nx;
+        }
+      }));
+    };
+    // show the real letters immediately (no blank flash), then play once the preloader is gone
+    sizeHalves();
+    if ('ResizeObserver' in window) new ResizeObserver(sizeHalves).observe(h1);
+    setTimeout(start, 900);
+  })();
 
   /* Scroll reveal */
   const reveals = $$('.reveal');
